@@ -72,8 +72,11 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(validate(self.root))
 
     def test_declared_license_must_ship(self):
-        self.write("SKILL.md", HEADER.replace("---\nname:", "---\nlicense: MIT\nname:") + "说明")
-        self.assertTrue(validate(self.root))
+        for license_id in ("MIT", "MITNC-1.0"):
+            with self.subTest(license_id=license_id):
+                header = HEADER.replace("---\nname:", f"---\nlicense: {license_id}\nname:")
+                self.write("SKILL.md", header + "说明")
+                self.assertEqual(validate(self.root), [f"{license_id} license declared but LICENSE is missing"])
 
     def test_ui_prompt_must_route_to_installed_skill(self):
         self.write("agents/openai.yaml", "interface:\n  display_name: 示例\n  short_description: 说明\n  default_prompt: 使用 $wrong-name\n")

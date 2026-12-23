@@ -58,8 +58,9 @@ def validate(root, *, installed=False):
                 not isinstance(k, str) or not isinstance(v, str)
                 for k, v in meta["metadata"].items())):
             errors.append("SKILL.md: metadata must map strings to strings")
-        if meta.get("license") == "MIT" and not (root / "LICENSE").is_file():
-            errors.append("MIT license declared but LICENSE is missing")
+        license_id = meta.get("license")
+        if license_id in ("MIT", "MITNC-1.0") and not (root / "LICENSE").is_file():
+            errors.append(f"{license_id} license declared but LICENSE is missing")
         if not text[match.end():].strip():
             errors.append("SKILL.md: instructions are empty")
 

@@ -1,7 +1,7 @@
 ---
 name: flight-fullfare-screenshot
 description: 在航空公司官网查询指定航班的全价经济舱或 Y 舱价格并保存原始截图，用于机票报销比价、全价票截图和 Y 舱价格取证。不处理订票、支付、退改签或一般差旅政策咨询。
-license: MIT
+license: MITNC-1.0
 metadata:
   version: "1.2.0"
   updated: "2026-11-02"
